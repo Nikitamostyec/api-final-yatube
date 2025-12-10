@@ -1,19 +1,15 @@
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
-from rest_framework import viewsets, mixins, filters
-from rest_framework.pagination import LimitOffsetPagination
-from rest_framework.response import Response
+from posts.models import Comment, Follow, Group, Post
+from rest_framework import filters, mixins, viewsets
 from rest_framework.exceptions import ValidationError
-from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.pagination import LimitOffsetPagination
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
 
-from posts.models import Post, Group, Comment, Follow
-from .serializers import (
-    PostSerializer,
-    GroupSerializer,
-    CommentSerializer,
-    FollowSerializer
-)
 from .permissions import IsAuthorOrReadOnly
+from .serializers import (CommentSerializer, FollowSerializer, GroupSerializer,
+                          PostSerializer)
 
 User = get_user_model()
 
@@ -32,10 +28,11 @@ class PostViewSet(viewsets.ModelViewSet):
 
     def list(self, request, *args, **kwargs):
         # Если нет параметров пагинации, возвращаем список без пагинации
-        if 'limit' not in request.query_params and 'offset' not in request.query_params:
-            queryset = self.filter_queryset(self.get_queryset())
-            serializer = self.get_serializer(queryset, many=True)
-            return Response(serializer.data)
+        if 'limit' not in request.query_params:
+            if 'offset' not in request.query_params:
+                queryset = self.filter_queryset(self.get_queryset())
+                serializer = self.get_serializer(queryset, many=True)
+                return Response(serializer.data)
         return super().list(request, *args, **kwargs)
 
     def perform_create(self, serializer):
