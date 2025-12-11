@@ -16,8 +16,12 @@ class Post(models.Model):
     image = models.ImageField(
         upload_to='posts/', null=True, blank=True)
 
+    class Meta:
+        ordering = ['-pub_date']
+        default_related_name = 'posts'
+
     def __str__(self):
-        return self.text
+        return self.text[:50]
 
 
 class Comment(models.Model):
@@ -29,6 +33,13 @@ class Comment(models.Model):
     created = models.DateTimeField(
         'Дата добавления', auto_now_add=True, db_index=True)
 
+    class Meta:
+        ordering = ['-created']
+        default_related_name = 'comments'
+
+    def __str__(self):
+        return f"Комментраий {self.author} к посту '{self.post.text[:30]}'"
+
 
 class Group(models.Model):
     """Модель для объединения постов по группам."""
@@ -37,9 +48,12 @@ class Group(models.Model):
     slug = models.SlugField(unique=True)
     description = models.TextField()
 
+    class Meta:
+        default_related_name = 'groups'
+
     def __str__(self):
         """Строковое представлние группы."""
-        return self.title
+        return self.title[:30]
 
 
 class Follow(models.Model):
@@ -53,6 +67,9 @@ class Follow(models.Model):
         on_delete=models.CASCADE,
         related_name='following'
     )
+
+    class Meta:
+        default_related_name = 'follows'
 
     def __str__(self):
         return f'{self.user} подписан на {self.following}'
