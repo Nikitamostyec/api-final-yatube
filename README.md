@@ -107,6 +107,18 @@ Content-Type: application/json
     "text": "Текст поста",
     "group": 1
 }
+{
+  "id": 1,
+  "text": "Обновленный текст",
+  "author": {
+    "id": 5,
+    "username": "igor"
+  },
+{
+    "group": 1,
+    "created_at": "2024-01-15T10:30:00Z",
+    "updated_at": "2024-01-16T14:20:00Z"
+    }
 ```
 
 #### Обновить пост (только автор):

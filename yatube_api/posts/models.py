@@ -22,7 +22,8 @@ class Post(models.Model):
         default_related_name = 'posts'
 
     def __str__(self):
-        return MAX_TEXT_LENTGTH
+        text_preview = (self.text[:30] + '...') if len(self.text) > 30 else self.text
+        return f"Комментарий от {self.author.username}: {text_preview}"
 
 
 class Comment(models.Model):
@@ -51,7 +52,7 @@ class Group(models.Model):
 
     def __str__(self):
         """Строковое представлние группы."""
-        return MAX_POST_LENTGTH
+        return self.title
 
 
 class Follow(models.Model):
