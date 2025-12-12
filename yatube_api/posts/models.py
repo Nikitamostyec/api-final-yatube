@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import models
-from .constans import MAX_POST_LENTGTH, MAX_TEXT_LENTGTH
+from .constans import MAX_TEXT_LENTGTH
 
 User = get_user_model()
 
@@ -22,7 +22,8 @@ class Post(models.Model):
         default_related_name = 'posts'
 
     def __str__(self):
-        text_preview = (self.text[:30] + '...') if len(self.text) > 30 else self.text
+        text_preview = ((self.text[:30] + '...')
+                        if len(self.text) > 30 else self.text)
         return f"Комментарий от {self.author.username}: {text_preview}"
 
 
@@ -40,7 +41,7 @@ class Comment(models.Model):
         default_related_name = 'comments'
 
     def __str__(self):
-        return f"Комментраий {self.author} к посту '{MAX_POST_LENTGTH}'"
+        return f"Комментраий {self.author} к посту '{MAX_TEXT_LENTGTH}'"
 
 
 class Group(models.Model):
